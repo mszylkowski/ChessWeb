@@ -1,26 +1,39 @@
-# ♟️ChessWeb
+# ♟️ ChessWeb
 
-ChessWeb is a web chess interface useful for studying chess openings. It runs [Stockfish 15 WASM](https://github.com/lichess-org/stockfish.wasm) in the browser and shows the output on the right side (use a powerful computer to get faster evaluations). It allows arrows to be drawn on the board, as well as scrolling the mouse wheel to traverse the game tree.
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Stockfish_15-WASM-202124?style=for-the-badge" alt="Stockfish 15 WASM">
+  <img src="https://img.shields.io/badge/Chessground-UI-FBBC04?style=for-the-badge" alt="Chessground">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License"></a>
+</p>
 
-The position in the board is loaded onto the bottom panel for further reading about the desired opening. It uses Wikipedia's API to fetch information about the current position.
+**ChessWeb** is a browser-based **chess opening explorer** powered by **[Stockfish 15 WASM](https://github.com/lichess-org/stockfish.wasm)** running locally in a Web Worker. Study lines, draw tactical arrows on the board, traverse the move tree with your scroll wheel, and read live opening theory fetched automatically from Wikibooks.
 
-<img src="imgs/screenshot.png">
+![ChessWeb Interface Screenshot](imgs/screenshot.png)
 
-## Usage
+## Features
 
-The local dev command is:
-```
+- **Local Stockfish 15 WASM Engine:** Real-time position evaluation running in the browser via `StockfishWorker.ts`.
+- **Interactive Move Tree:** Scroll the mouse wheel to navigate variations and branches (`GameTree.tsx`).
+- **Opening Theory Panel:** Automatically fetches matching opening explanations via the Wikibooks/Wikipedia API (`Wikibooks.ts`).
+- **Chessground Board & Tatiana Pieces:** Responsive board with right-click arrow drawing and Lichess's Tatiana SVG piece set.
+
+## Quickstart
+
+```bash
+npm install
 npm run dev
 ```
 
-The remote build command is:
-```
+Build for production with:
+
+```bash
 npm run build
 ```
 
-## Tools
+## Tech Stack
 
-- Webpack for bundling
-- Typescript
-- Stockfish 15 WASM
-- Tatiana chess pieces (the best Lichess set)
+- **TypeScript** + **Webpack 5** + **Less**
+- **Stockfish 15 WASM** (`stockfish`)
+- **Chessground** + **chess.js**
+- **Tatiana** chess piece set
